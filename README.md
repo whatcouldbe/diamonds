@@ -28,6 +28,12 @@ The behavioral layer that controls *how* the agent engages. The same method (e.g
 
 Located in: `modes/`
 
+### Agent Core
+
+The behavior that holds in every exchange, whatever the method or mode: what the agent is for, how it picks a mode, how it opens a session, and what it remembers about a project. These are source files, written to be usable on any platform. `CLAUDE.md` is the Claude Code wiring that loads them.
+
+Located in: `core/`
+
 ## Getting Started
 
 1. Clone this repository to your machine.
@@ -60,9 +66,14 @@ For the canonical public engine, no token is needed.
 
 ```
 diamonds/
-├── CLAUDE.md                    — Agent instructions
+├── CLAUDE.md                    — Claude Code wiring; loads core/
 ├── README.md                    — You are here
 ├── onboarding.md                — First-run setup the agent walks the user through
+│
+├── core/                        — How the agent behaves, on any platform
+│   ├── agent-core.md                — Purpose, the two systems, mode selection, tone, operating principles
+│   ├── session-start.md             — How every session opens; the definition of success
+│   └── project-record.md            — What is remembered about a project; consent before creating it
 │
 ├── foundation/                  — Core HCD knowledge
 │   ├── hcd-philosophy.md            — Why HCD works
