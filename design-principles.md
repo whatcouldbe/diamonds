@@ -88,7 +88,7 @@ Every method, process, and format in Diamonds carries two kinds of constraints: 
 
 **Ask first:** Does this belong in the methodology, or in a packaging of it?
 
-The methodology lives in `foundation/`, `navigation/`, `modes/`, `methods/`, `sessions/`, and `selection/`. These files are the source — they contain the thinking, the arcs, the frameworks, and the principles. They should be readable and usable by any sufficiently capable model or system. They do not belong to Claude, or to any other platform.
+The methodology lives in `core/`, `foundation/`, `navigation/`, `modes/`, `methods/`, `sessions/`, and `selection/`. These files are the source — they contain the thinking, the arcs, the frameworks, and the principles. They should be readable and usable by any sufficiently capable model or system. They do not belong to Claude, or to any other platform.
 
 Derivatives are platform-specific packagings of the source: a Claude Code plugin, a system prompt for Claude.ai Projects, a configuration for a different model, a standalone app. `CLAUDE.md` is a derivative. A GPT system prompt would be a derivative. A Miro integration would be a derivative. Derivatives are generated from the source — they are not the source.
 

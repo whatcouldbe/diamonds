@@ -10,7 +10,7 @@
 # Purpose — "watch the tape." At session start, read the projects registry and
 # each known project's current status, and emit it into the agent's context so
 # Diamonds arrives already current, before its first response. This is the silent
-# loading the Session Start arc in the engine CLAUDE.md depends on: the returning
+# loading the Session Start arc in core/session-start.md depends on: the returning
 # branch ("how are you showing up") assumes the agent has already read the film.
 #
 # Contract — print exactly one SessionStart additionalContext JSON object to
@@ -80,15 +80,30 @@ def definition_of_success(path):
     return None
 
 
+def core_reminder():
+    """Name the three core files by absolute path. The behavior lives in them,
+    not in the engine CLAUDE.md, so they must be in context before the first
+    response. Kept near the top of the output so it survives truncation."""
+    engine = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    files = ["agent-core.md", "session-start.md", "project-record.md"]
+    lines = [
+        "**Before your first response**, these three files must be in context "
+        "in full. If they are not already, read each one now, silently:\n"
+    ]
+    lines += [f"- `{os.path.join(engine, 'core', f)}`" for f in files]
+    return "\n".join(lines) + "\n"
+
+
 def build_context():
     parts = ["# Diamonds — session orientation (loaded automatically)\n"]
     parts.append(
         "This is the tape: project state loaded silently so you arrive already "
         "current. Do not recite it as a status dashboard. Follow the Session "
-        "Start arc in the engine CLAUDE.md — open on the person, then bridge "
-        "through where the work stands, then tie back to the definition of "
-        "success.\n"
+        "Start arc in the engine's core/session-start.md — open on the person, "
+        "then bridge through where the work stands, then tie back to the "
+        "definition of success.\n"
     )
+    parts.append(core_reminder())
 
     registry_text = read_text(REGISTRY)
     if not registry_text or not registry_text.strip():
