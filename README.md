@@ -2,85 +2,78 @@
 
 **The Human-Centered Design Agent System**
 
-Diamonds is an agent you invite into your work. It encodes decades of human-centered design practice into a structured knowledge base that Claude can reason with not just retrieve from. Clone it, open Claude Code, and the agent handles the rest.
+Diamonds is a human-centered design coach that runs inside the AI tool your team already uses. It encodes decades of human-centered design practice into a structured knowledge base that an AI agent can reason with, not just retrieve from.
 
 ## What It Does
 
 Humans are bad at process adherence. They have good ideas in the shower and go straight to building. They shortcut validation because they're excited or under pressure. They assume alignment that doesn't exist.
 
-Diamonds is the friction that prevents this consistently, without judgment, every time. It runs you through the questions you'd ask yourself if you had the discipline, brings the right method at the right moment, and keeps a persistent record of what's been validated versus what's still an assumption.
+Diamonds is the friction that prevents this, consistently and without judgment, every time. It runs you through the questions you'd ask yourself if you had the discipline, brings the right method at the right moment, and keeps a record of what's been validated versus what's still an assumption.
 
-The secondary purpose is helping people apply HCD thinking, methods, and process to their innovation work — whether they're discovering problems, defining opportunities, developing solutions, or scaling what works.
+The secondary purpose is helping people apply human-centered design thinking, methods, and process to their innovation work, whether they're discovering problems, defining opportunities, developing solutions, or scaling what works.
 
-## Architecture
+## How It Fits Your Work
 
-Diamonds is built on two interlocking systems:
+- **It works where you work.** Diamonds is plain Markdown files that your AI tool reads. The same files drive every tool, so a team can mix tools and get the same coach.
+- **It asks before it records anything.** When you start real work on a project, Diamonds asks once whether to keep a record of what's been validated. Nothing is written if you say no.
+- **The record belongs to your team.** The goal is for Diamonds to keep that record in the tool your team already uses, such as Notion, Jira, or Azure DevOps. That is still being built. Today, the record is a `diamonds-vault/` folder in your project.
+
+## Pick Your Tool
+
+| Tool | Status | Setup |
+|------|--------|-------|
+| GitHub Copilot (VS Code) | Works | [Setup](docs/setup/github-copilot.md) |
+| Claude Code (desktop and web) | Works | [Setup](docs/setup/claude-code.md) |
+| Cursor, OpenAI Codex, other tools that read `AGENTS.md` | Should work, untested | [Notes](docs/setup/other-tools.md) |
+| Claude (chat and Cowork) | Planned | [Notes](docs/setup/other-tools.md#claude-chat-and-cowork) |
+| Microsoft 365 Copilot | Planned | [Notes](docs/setup/other-tools.md#microsoft-365-copilot) |
+
+Today, you start by opening the Diamonds folder itself in your tool. Installing Diamonds directly into a project you already have open is planned.
+
+### GitHub Copilot
+
+1. Clone or download this repository.
+2. In VS Code, open the Diamonds folder.
+3. Open Copilot Chat in **Agent** mode and say hello.
+
+### Claude Code
+
+1. Clone this repository.
+2. Open any project in Claude Code and say hello.
+3. On first run, Diamonds asks where you cloned it. You won't be asked again.
+
+## How It's Built
+
+Diamonds is built on two interlocking systems, plus a core that holds them together.
 
 ### Skill Library
 
-The methods and knowledge that power HCD practice — research techniques, synthesis frameworks, design methods. Each skill is a standalone file with enough context for an AI to understand *when* to use it, *how* to run it, and *what* it produces.
+The methods and knowledge that power human-centered design practice: research techniques, synthesis frameworks, design methods. Each method is a standalone file with enough context for an AI to understand *when* to use it, *how* to run it, and *what* it produces.
 
-Located in: `foundation/`, `methods/`, `navigation/`, `architecture/`
+Located in: `foundation/`, `methods/`, `navigation/`, `sessions/`, `selection/`, `architecture/`
 
 ### Mode Engine
 
-The behavioral layer that controls *how* the agent engages. The same method (e.g., affinity clustering) plays differently depending on whether the agent is coaching a learner, teaching a concept, facilitating a workshop, or executing the method directly.
+The behavioral layer that controls *how* the agent engages. The same method (for example, Affinity Clustering) plays differently depending on whether the agent is coaching, teaching, facilitating a workshop, participating as a peer, or doing the work directly.
 
 Located in: `modes/`
 
 ### Agent Core
 
-The behavior that holds in every exchange, whatever the method or mode: what the agent is for, how it picks a mode, how it opens a session, and what it remembers about a project. These are source files, written to be usable on any platform. `CLAUDE.md` is the Claude Code wiring that loads them.
+The behavior that holds in every exchange, whatever the method or mode: what the agent is for, how it picks a mode, how it opens a session, and what it remembers about a project. These files are written for any tool. `AGENTS.md` and `CLAUDE.md` are thin entry points that tell each tool how to load them.
 
 Located in: `core/`
-
-## Getting Started
-
-1. Clone this repository to your machine.
-2. Open any project in Claude Code.
-3. The agent handles the rest.
-
-On your first session, the agent will ask where you cloned Diamonds and write a small config file so it can find the engine in future sessions. You won't be asked again.
-
-When you mention a project for the first time, the agent will offer to scaffold a `diamonds-vault/` in it, creating the persistent record where project orientation, validation status, and open assumptions live.
-
-### Using GitHub Copilot instead
-
-Diamonds also runs in GitHub Copilot in VS Code, with no setup script.
-
-1. Clone or download this repository.
-2. In VS Code, choose **File → Open Folder…** and open the Diamonds folder.
-3. Open Copilot Chat and switch it to **Agent**. A strong model gives the best coaching.
-4. Say hello. Diamonds opens the conversation from there.
-
-Copilot reads `AGENTS.md` at the top of this folder, which points it at the same `core/` files Claude Code uses. If Diamonds doesn't introduce itself, check that the VS Code setting `chat.useAgentsMdFile` is on.
-
-### What Gets Created
-
-You don't have to set any of this up. The agent does. But it's worth knowing what to expect when you see it:
-
-**`~/.diamonds/config.json`** — points at your engine, records which projects use Diamonds. Written on first run.
-
-**`diamonds-vault/` (inside a project)** — the project's knowledge layer. Contains `project.md` (orientation), `health.md` (current status), and `log/` (dated session records). Scaffolded the first time a project comes up in conversation.
-
-**`.claude/settings.json` and `.claude/bootstrap-diamonds-engine.sh` (inside a project)** — the wiring that makes Diamonds reachable in web/cloud sessions. No-op on desktop. Added when the agent deploys Diamonds to a project.
-
-## Web Sessions
-
-Diamonds works in Claude Code on the Web as well as the desktop app. When a project is opened in a web session, the SessionStart hook clones the engine into the container so the agent has its full instructions even though the container starts fresh.
-
-If the engine repo is private (for example, a fork being used for client work) set `GH_TOKEN` in the project's cloud environment configuration. A fine-grained PAT with read-only access to the engine repo is sufficient. The token is spliced into the clone at runtime, never written to disk.
-
-For the canonical public engine, no token is needed.
 
 ## Repository Structure
 
 ```
 diamonds/
-├── CLAUDE.md                    — Claude Code wiring; loads core/
-├── AGENTS.md                    — Entry point for GitHub Copilot and other AGENTS.md agents; loads core/
+├── AGENTS.md                    — Entry point for GitHub Copilot and other AGENTS.md tools; loads core/
+├── CLAUDE.md                    — Entry point for Claude Code; loads core/
 ├── README.md                    — You are here
-├── onboarding.md                — First-run setup the agent walks the user through
+├── onboarding.md                — First-run setup in Claude Code
+│
+├── docs/setup/                  — Setup for each tool
 │
 ├── core/                        — How the agent behaves, on any platform
 │   ├── agent-core.md                — Purpose, the two systems, mode selection, tone, operating principles
@@ -96,6 +89,8 @@ diamonds/
 │
 ├── navigation/                  — Process guidance
 │   └── key-questions.md             — 10 process checkpoints
+│
+├── sessions/                    — Named combinations of methods for common situations
 │
 ├── modes/                       — Behavioral modes
 │   ├── mode-coaching.md             — Guide learners through practice
@@ -148,7 +143,11 @@ See [`methods/README.md`](methods/README.md) for the method file format and cont
 | Mechanics: Instruction, Facilitation, Participation, Execution | Complete |
 | Skill Architecture | Complete |
 | Method Selection | Complete |
-| Project deployment automation (vault, hooks, web bootstrap) | Complete |
+| Claude Code setup (vault, hooks, web bootstrap) | Complete |
+| GitHub Copilot setup | In progress |
+| Cursor, Codex, other AGENTS.md tools | Untested |
+| Project record in the team's own tool (Notion, Jira, Azure DevOps) | Planned |
+| Claude chat and Cowork, Microsoft 365 Copilot | Planned |
 | Methods Library (taxonomy structure) | In place |
 | Methods Library (individual methods) | In progress |
 
