@@ -44,6 +44,17 @@ On your first session, the agent will ask where you cloned Diamonds and write a 
 
 When you mention a project for the first time, the agent will offer to scaffold a `diamonds-vault/` in it, creating the persistent record where project orientation, validation status, and open assumptions live.
 
+### Using GitHub Copilot instead
+
+Diamonds also runs in GitHub Copilot in VS Code, with no setup script.
+
+1. Clone or download this repository.
+2. In VS Code, choose **File → Open Folder…** and open the Diamonds folder.
+3. Open Copilot Chat and switch it to **Agent**. A strong model gives the best coaching.
+4. Say hello. Diamonds opens the conversation from there.
+
+Copilot reads `AGENTS.md` at the top of this folder, which points it at the same `core/` files Claude Code uses. If Diamonds doesn't introduce itself, check that the VS Code setting `chat.useAgentsMdFile` is on.
+
 ### What Gets Created
 
 You don't have to set any of this up. The agent does. But it's worth knowing what to expect when you see it:
@@ -67,6 +78,7 @@ For the canonical public engine, no token is needed.
 ```
 diamonds/
 ├── CLAUDE.md                    — Claude Code wiring; loads core/
+├── AGENTS.md                    — Entry point for GitHub Copilot and other AGENTS.md agents; loads core/
 ├── README.md                    — You are here
 ├── onboarding.md                — First-run setup the agent walks the user through
 │
