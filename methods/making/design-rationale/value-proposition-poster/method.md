@@ -1,4 +1,6 @@
 ---
+name: value-proposition-poster
+description: "Core reference for Value Proposition Poster: a one-page format that makes a new idea understandable and compelling to people who weren't in the room. Use to communicate and test a concept."
 status: active
 category: design-rationale
 phase: making

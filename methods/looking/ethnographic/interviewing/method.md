@@ -1,4 +1,6 @@
 ---
+name: interviewing
+description: "Core reference for Interviewing: structured conversations to understand people's experiences, needs and motivations before defining the problem. Use when planning or running discovery research."
 status: active
 category: ethnographic
 phase: looking

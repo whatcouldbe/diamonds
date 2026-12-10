@@ -1,3 +1,8 @@
+---
+name: hcd-double-diamond
+description: The double diamond framework, the looking, understanding and making practice structure, research types, and the diagnostic 2x2. Use to place work in the process and choose what kind of research fits.
+---
+
 # The Double Diamond Framework
 
 ## The Practice Structure: Looking, Understanding, Making

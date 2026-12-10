@@ -1,4 +1,6 @@
 ---
+name: rose-thorn-bud
+description: "Core reference for Rose, Thorn, Bud: sorting observations and feedback into what's working, what's not and what has potential. Use to codify research or run a retrospective."
 status: active
 category: problem-framing
 phase: understanding

@@ -1,3 +1,8 @@
+---
+name: whats-on-your-radar-templates
+description: "Index of planned tool-specific templates (Miro, FigJam, printable) for What's on Your Radar."
+---
+
 # Templates
 
 Tool-specific templates for running What's on Your Radar.

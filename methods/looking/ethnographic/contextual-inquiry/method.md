@@ -1,4 +1,6 @@
 ---
+name: contextual-inquiry
+description: "Core reference for Contextual Inquiry (provisional): learning how work actually gets done by having people show you the real work in its real setting. Use for discovery research on current-state practice."
 status: provisional
 provenance: field-tested
 category: ethnographic

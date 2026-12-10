@@ -1,3 +1,8 @@
+---
+name: critique-example-diamonds-system
+description: "Worked Critique example from 25 March 2026: a simulated critique of the Diamonds system itself. Use as a model of the Critique format in practice."
+---
+
 # Critique Example: Diamonds System
 **Date:** 2026-03-25
 **Presenter:** Justin

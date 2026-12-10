@@ -1,4 +1,6 @@
 ---
+name: decision-making-session
+description: "Decision Making session (draft): helps a team reach a decision people stand behind by separating understanding, reacting and committing. Use when a team needs to decide and commit."
 status: draft
 methods: [critique]
 time: 60–90 min

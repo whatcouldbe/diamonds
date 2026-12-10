@@ -1,4 +1,6 @@
 ---
+name: affinity-clustering
+description: "Core reference for Affinity Clustering: organizing research items into clusters by similarity to surface themes and insights. Use to synthesize research data."
 status: active
 category: patterns-and-priorities
 phase: understanding

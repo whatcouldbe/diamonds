@@ -1,3 +1,8 @@
+---
+name: sessions-readme
+description: "Index of sessions: named, outcome-driven combinations of methods, mapped to the key questions they address and the methods they use. Use to find the session that fits a situation."
+---
+
 # Sessions
 
 Sessions are named, outcome-driven combinations of methods — the sentence to a method's vocabulary. Where a method is an atomic element that can be used in many contexts, a session is a composed arc with a specific purpose, a defined method sequence, and a facilitation flow designed to produce a particular outcome.

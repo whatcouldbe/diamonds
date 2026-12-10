@@ -1,4 +1,6 @@
 ---
+name: critique
+description: "Core reference for Critique: a structured protocol for balanced, constructive feedback on work in progress. Use when a concept, design, plan or artifact needs evaluative feedback."
 status: active
 category: evaluative
 phase: looking

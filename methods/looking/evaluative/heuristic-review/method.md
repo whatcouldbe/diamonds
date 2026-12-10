@@ -1,4 +1,6 @@
 ---
+name: heuristic-review
+description: "Core reference for Heuristic Review: walking through an experience task by task and scoring it against a short set of design rules of thumb. Use to audit an existing or proposed experience."
 status: active
 provenance: practitioner-verified
 category: evaluative
@@ -6,10 +8,10 @@ phase: looking
 tags: [heuristics, heuristic-evaluation, usability, audit, inspection, evaluation, rules-of-thumb, expert-review, design-principles, scorecard]
 also-known-as: [heuristic evaluation, heuristic audit, expert review, usability inspection, design principles review]
 files:
-  - method.md (this file): Core reference: purpose, heuristic sets, steps, scoring, variations, connections
-  - mechanics.md: Facilitation cheat sheet
-  - teaching.md: Teaching arc content, from the practitioner teaching session
-  - resources/: References, recipes, AI usage, FAQ, tips, templates, examples
+  - method.md (this file) — Core reference: purpose, heuristic sets, steps, scoring, variations, connections
+  - mechanics.md — Facilitation cheat sheet
+  - teaching.md — Teaching arc content, from the practitioner teaching session
+  - resources/ — References, recipes, AI usage, FAQ, tips, templates, examples
 ---
 
 > **Sources and grounding.** This method draws on four sources, and each claim is traceable to one of them:

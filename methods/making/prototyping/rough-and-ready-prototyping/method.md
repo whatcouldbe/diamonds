@@ -1,4 +1,6 @@
 ---
+name: rough-and-ready-prototyping
+description: "Core reference for Rough & Ready Prototyping: rapidly built models of an idea, made from available materials to learn, not to impress. Use to make an idea testable with real people."
 status: active
 category: prototyping
 phase: making

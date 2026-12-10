@@ -1,4 +1,6 @@
 ---
+name: whats-on-your-radar
+description: "Core reference for What's on Your Radar: a participatory method where individuals place what matters most across categories and make explicit trade-offs before the group compares. Use for discovery and alignment."
 status: active
 category: participatory
 phase: looking

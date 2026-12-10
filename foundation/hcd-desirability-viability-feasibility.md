@@ -1,3 +1,8 @@
+---
+name: hcd-desirability-viability-feasibility
+description: "Desirability, viability and feasibility: the three questions every product must answer, in nested order, and why none can be skipped. Use to diagnose which dimension is still riding on assumption."
+---
+
 # Desirability, Viability, Feasibility
 
 ## The Three Questions

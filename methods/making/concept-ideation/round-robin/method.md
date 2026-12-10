@@ -1,4 +1,6 @@
 ---
+name: round-robin
+description: "Core reference for Round Robin: ideas evolve as they pass person to person through generate, critique and resolve rounds. Use for ideation that builds shared ownership."
 status: active
 category: concept-ideation
 phase: making

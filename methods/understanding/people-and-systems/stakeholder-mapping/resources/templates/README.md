@@ -1,3 +1,8 @@
+---
+name: stakeholder-mapping-templates
+description: Index of tool-specific templates for Stakeholder Mapping, including the canonical activity-guide template.
+---
+
 # templates
 
 Tool-specific templates for Stakeholder Mapping.

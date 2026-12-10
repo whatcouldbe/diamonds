@@ -1,3 +1,8 @@
+---
+name: round-robin-resources
+description: "Resource index for the Round Robin method: what each supplementary file contains."
+---
+
 # Round Robin — Resources
 
 Supplementary materials for the Round Robin method.

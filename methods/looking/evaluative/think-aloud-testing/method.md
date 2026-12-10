@@ -1,4 +1,6 @@
 ---
+name: think-aloud-testing
+description: "Core reference for Think-Aloud Testing: people narrate their experience while doing a task so you hear where it works and where it breaks. Use to test a prototype or experience with real people."
 status: active
 category: evaluative
 phase: looking

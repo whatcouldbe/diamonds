@@ -1,3 +1,8 @@
+---
+name: methods-readme
+description: "Index of the methods library: the looking, understanding and making taxonomy, the method folder structure, and contribution guidelines. Use to find a method or add a new one."
+---
+
 # Methods Library
 
 The methods library is organized by research phase and approach type.

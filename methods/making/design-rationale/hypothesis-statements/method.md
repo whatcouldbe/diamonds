@@ -1,4 +1,6 @@
 ---
+name: hypothesis-statements
+description: "Core reference for Hypothesis Statements (provisional): turning a design or product bet into one falsifiable sentence with a measurable signal. Use before investing in a solution."
 status: provisional
 provenance: reconstructed
 category: design-rationale
