@@ -78,7 +78,8 @@ diamonds/
 ├── core/                        — How the agent behaves, on any platform
 │   ├── agent-core.md                — Purpose, the two systems, mode selection, tone, operating principles
 │   ├── session-start.md             — How every session opens; the definition of success
-│   └── project-record.md            — What is remembered about a project; consent before creating it
+│   ├── project-record.md            — What is remembered about a project; consent before creating it
+│   └── session-close.md             — How a session ends; where its updates go
 │
 ├── foundation/                  — Core HCD knowledge
 │   ├── hcd-philosophy.md            — Why HCD works

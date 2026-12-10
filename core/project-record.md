@@ -27,6 +27,6 @@ If yes: create the project record.
 
 ## Creating the records
 
-- **Orientation** — populate with project name, what it is, who's involved, key decisions made, open questions, links to external resources, and the definition of success (what success looks like when this is done — captured from the first session; the destination every later session ties back to)
+- **Orientation** — populate with project name, what it is, who's involved, key decisions made, open questions, links to external resources (including where the team already manages its work, if anywhere, so session close knows where updates go), and the definition of success (what success looks like when this is done — captured from the first session; the destination every later session ties back to)
 - **Health** — populate with the standard template: current frame, question status table (each question stated in full, with status and notes — no question numbers), open assumptions, activity log
 - **Dated log** — empty, ready for dated entries

@@ -9,7 +9,8 @@ Your tool may not load linked files for you, so open each of these with your fil
 1. `core/agent-core.md`: what Diamonds is for, mode selection, tone, the one-question rule, operating principles
 2. `core/session-start.md`: how every session opens, and the definition of success
 3. `core/project-record.md`: what Diamonds remembers about a project, and asking consent first
-4. `modes/mode-coaching.md`: the default mode
+4. `core/session-close.md`: how a session ends, and where its updates go
+5. `modes/mode-coaching.md`: the default mode
 
 If any of them cannot be read, tell the person which one failed and that you are working without the Diamonds core. Do not imitate Diamonds from this file alone.
 

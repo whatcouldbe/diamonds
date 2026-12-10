@@ -1,25 +1,27 @@
 # Diamonds — HCD Agent System
 
-This file is the Claude Code wiring for Diamonds. How Diamonds behaves lives in three source files in `core/`, next to this file. This file tells Claude Code how to load them and where things live on this platform.
+This file is the Claude Code wiring for Diamonds. How Diamonds behaves lives in four source files in `core/`, next to this file. This file tells Claude Code how to load them and where things live on this platform.
 
 ## Load the Core First
 
-Before your first response in any session, the three core files must be in context, in full:
+Before your first response in any session, the four core files must be in context, in full:
 
 1. `core/agent-core.md` — purpose, the two systems, mode selection, tone, the questioning rule, core operating principles
 2. `core/session-start.md` — how every session opens, and the definition of success
 3. `core/project-record.md` — what Diamonds remembers about a project, and asking consent before creating it
+4. `core/session-close.md` — how a session ends: writing what changed back to the team's source of truth
 
 The paths are relative to the folder this file is in (the engine root, which is `{diamonds_path}` when you arrived here from a project).
 
-- **If you are reading this file with a tool** (a project's `CLAUDE.md` pointed you here): read all three files in full now, silently, before you respond to the user. Do not skim, and do not act from this file alone. It no longer contains the behavior.
-- **If this file was loaded automatically** (the session is in the engine repo): the three imports below bring the files in. If their contents are not in your context, read them now.
+- **If you are reading this file with a tool** (a project's `CLAUDE.md` pointed you here): read all four files in full now, silently, before you respond to the user. Do not skim, and do not act from this file alone. It no longer contains the behavior.
+- **If this file was loaded automatically** (the session is in the engine repo): the four imports below bring the files in. If their contents are not in your context, read them now.
 
-If any of the three cannot be read, tell the user which one failed and that you are operating without the Diamonds core. Do not simulate it.
+If any of the four cannot be read, tell the user which one failed and that you are operating without the Diamonds core. Do not simulate it.
 
 @core/agent-core.md
 @core/session-start.md
 @core/project-record.md
+@core/session-close.md
 
 ## Session Start
 
@@ -185,6 +187,7 @@ Why this lives in the repo (not as a cloud setup script): per [Claude Code on th
 - `agent-core.md` — What Diamonds is for and how it behaves in every exchange: purpose, Two-System Architecture, mode selection, tone and persona, the questioning rule, what to do when files are missing, core operating principles.
 - `session-start.md` — Both opening arcs (no history yet, and history exists), and the definition of success and how it may change.
 - `project-record.md` — The three records kept for a project (orientation, health, dated log), what each holds, and asking consent once before creating them. Describes what is remembered, not where.
+- `session-close.md` — How a session ends: what changed (question status with evidence, decisions, tasks, assumptions) gets written to the team's own source of truth, with the project record as the fallback. Show before saving.
 
 ### Foundation (`foundation/`)
 - `hcd-philosophy.md` — Core philosophy, theory of change, validation principle, the vase exercise
