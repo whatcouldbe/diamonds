@@ -1,4 +1,6 @@
 ---
+name: creative-matrix
+description: "Core reference for Creative Matrix: generating many unusual ideas quickly at the intersections of people-related columns and enabling-solution rows. Use for structured ideation."
 status: active
 category: concept-ideation
 phase: making

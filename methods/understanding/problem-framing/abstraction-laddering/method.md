@@ -1,4 +1,6 @@
 ---
+name: abstraction-laddering
+description: "Core reference for Abstraction Laddering: asking why and how to align a team on the right level of abstraction for a challenge. Use before investing in solutions."
 status: active
 category: problem-framing
 phase: understanding

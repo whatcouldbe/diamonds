@@ -1,3 +1,8 @@
+---
+name: whats-on-your-radar-visuals
+description: "Index of planned visual references for What's on Your Radar."
+---
+
 # Visuals
 
 Visual references for What's on Your Radar.

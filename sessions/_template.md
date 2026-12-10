@@ -1,4 +1,6 @@
 ---
+name: session-template
+description: Template for writing a new session file. Use when adding a session.
 status: draft
 methods: []
 time: 

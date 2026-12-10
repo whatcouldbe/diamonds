@@ -1,3 +1,8 @@
+---
+name: hcd-bridge-exercise
+description: The Bridge Exercise, a 3-minute facilitated activity that shows why teams must explore the problem before building a solution. Use to open a workshop, introduce HCD, or reset a group that has jumped to solutions.
+---
+
 # The Bridge Exercise
 
 A 3-minute facilitated activity that establishes why teams must explore the problem before developing solutions. Use this to open a workshop, introduce human-centred design, or reset a group that has jumped prematurely into solution mode.

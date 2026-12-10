@@ -1,3 +1,8 @@
+---
+name: whats-on-your-radar-examples
+description: "Planned examples, use cases and demo scenarios for What's on Your Radar. Use when choosing a relatable scenario to teach or demonstrate the method."
+---
+
 # Examples
 
 Real session examples and filled-in artifacts for What's on Your Radar.

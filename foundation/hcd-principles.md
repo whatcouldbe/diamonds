@@ -1,3 +1,8 @@
+---
+name: hcd-principles
+description: "Eight HCD methodology principles plus facilitation guidance for common moments (jumping to solutions, unvalidated problems, investing without validation). Use when deciding how to respond to a team's next move."
+---
+
 # HCD Principles & Facilitation
 
 ## How You Facilitate

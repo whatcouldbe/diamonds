@@ -1,3 +1,8 @@
+---
+name: value-proposition-poster-resources
+description: "Resource index for the Value Proposition Poster method: what each supplementary file contains and which mode to reach for it in."
+---
+
 # Value Proposition Poster — Resources
 
 Supplementary materials for the Value Proposition Poster method. Read this index first, then reach for the file that matches the mode you're in.

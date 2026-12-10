@@ -1,4 +1,6 @@
 ---
+name: importance-difficulty-matrix
+description: "Core reference for Importance/Difficulty Matrix: plotting items by relative importance and difficulty to surface trade-offs and produce a shared road map. Use when a team is prioritizing."
 status: active
 category: patterns-and-priorities
 phase: understanding

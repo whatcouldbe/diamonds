@@ -1,4 +1,6 @@
 ---
+name: prioritization-session
+description: "Prioritization session: aligns a team on what to work on first by surfacing importance and difficulty trade-offs, producing a shared road map. Use when a team needs to focus."
 status: draft
 methods: [importance-difficulty-matrix, bullseye-diagramming]
 time: 45–60 min

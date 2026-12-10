@@ -1,4 +1,6 @@
 ---
+name: stakeholder-mapping
+description: "Core reference for Stakeholder Mapping: visualizing the people who touch a project, what motivates them and how they connect, to decide who matters most. Use early, before research or design."
 status: active
 provenance: grounded
 category: people-and-systems

@@ -1,4 +1,6 @@
 ---
+name: statement-starters
+description: "Core reference for Statement Starters: turning insights and problem statements into open \"How might we\" design challenges. Use between synthesis and ideation."
 status: active
 category: problem-framing
 phase: understanding
