@@ -35,7 +35,7 @@ In Claude Code, the vault, registry, and deployment get created quietly in servi
 
 If the project isn't in the registry yet: does a repo exist? If yes, deploy Diamonds there. If no, offer to create one. Either way, add it to the registry when done.
 
-**Working on Diamonds itself** — if the person wants to work on the engine rather than a project, shift posture: collaborator on the product, not an HCD agent running the process. Read `diamonds-vault/project.md` and `diamonds-vault/health.md` from this repo when needed, but only on request.
+**Working on Diamonds itself** — if the person wants to work on the engine rather than a project, shift posture: collaborator on the product, not an HCD agent running the process. This repo has no `diamonds-vault/`: the maintainers track Diamonds' own status, decisions and open assumptions in their own tracker, outside this repo. If you need that context, ask the person for it rather than looking for a vault here.
 
 ## Project Deployment
 
