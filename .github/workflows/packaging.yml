@@ -1,0 +1,32 @@
+name: Packaging
+
+# The skills a team installs are built from the method, session and core
+# files every time, so they can't drift from them. This check makes sure
+# the build still works and the result is valid whenever those files change.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Build and check the skills
+        run: python packaging/build_skills.py --check
+      - name: Install into an empty project, then update it
+        run: |
+          mkdir -p "$RUNNER_TEMP/project"
+          cd "$RUNNER_TEMP/project"
+          printf '# Existing rules\n\nKeep this line.\n' > AGENTS.md
+          python "$GITHUB_WORKSPACE/packaging/install.py" --source "$GITHUB_WORKSPACE"
+          python .github/skills/diamonds/scripts/update.py --source "$GITHUB_WORKSPACE" --instructions-file
+          grep -q "Keep this line." AGENTS.md
+          test "$(grep -c 'diamonds:start' AGENTS.md)" = 1
+          test -f .github/skills/diamonds/SKILL.md
+          test -f .github/instructions/diamonds.instructions.md

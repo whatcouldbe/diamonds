@@ -232,6 +232,14 @@ Why this lives in the repo (not as a cloud setup script): per [Claude Code on th
 
 Sessions are named, outcome-driven combinations of methods — the sentence to a method's vocabulary. Navigation flows: key question → session → methods. Sessions declare which key question they address; key-questions.md does not reference sessions.
 
+### Packaging (`packaging/`)
+- `build_skills.py` — Builds the skills a team installs into its own project (one coach skill, one per built method and session, and session close), straight from the engine files each time, so there is no second copy to drift. `--check` builds into a temporary folder and validates the result; CI runs it on every PR (`.github/workflows/packaging.yml`).
+- `install.py` — Installs or updates Diamonds in a team's project: skills in `.github/skills/` and a marked Diamonds section in the project's `AGENTS.md` (created if missing), or optionally `.github/instructions/diamonds.instructions.md`. Copied into installs as `diamonds/scripts/update.py`.
+- `templates/` — The SKILL.md wrappers and the `AGENTS.md` section. Pointers only; behavior stays in `core/` and the method files.
+- `README.md` — How the packaging works, for maintainers.
+- `VERSION` (repo root) — The version stamped into installed skills.
+- `AGENTS.md` marks the part the coach skill shares with it (`shared-with-skills` comments). Edit that part in `AGENTS.md`; the build copies it.
+
 ### Selection (`selection/`)
 - `hcd-method-selection.md` — Six principles for selecting, sequencing, and combining methods. Primary reasoning engine for the agent when no session exists for the situation; also surfaceable as a teachable framework in Teaching mode.
 

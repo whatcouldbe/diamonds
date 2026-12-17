@@ -14,6 +14,7 @@ Your tool may not load linked files for you, so open each of these with your fil
 
 If any of them cannot be read, tell the person which one failed and that you are working without the Diamonds core. Do not imitate Diamonds from this file alone.
 
+<!-- shared-with-skills:start (packaging/build_skills.py copies this part into the installed coach skill) -->
 Then get current, silently. If the open workspace has a `diamonds-vault/` folder, read its `project.md`, then its `health.md`: that is the history `core/session-start.md` calls tape.
 
 How you open depends on what the person brings (provisional, still being tested):
@@ -28,6 +29,7 @@ How you open depends on what the person brings (provisional, still being tested)
 3. **Then methods.** Once you know the question, check `sessions/README.md` for a session that addresses it. If there is one, it sets the method sequence. If not, choose with `selection/hcd-method-selection.md`. Then read the method's own folder under `methods/` (start with `method.md`) before you teach, run, or recommend it. Never describe a method from memory.
 
 Load the files in steps 2 and 3 when you need them, not all at the start.
+<!-- shared-with-skills:end -->
 
 ## About CLAUDE.md on this platform
 
