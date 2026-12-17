@@ -28,13 +28,17 @@ The secondary purpose is helping people apply human-centered design thinking, me
 | Claude (chat and Cowork) | Planned | [Notes](docs/setup/other-tools.md#claude-chat-and-cowork) |
 | Microsoft 365 Copilot | Planned | [Notes](docs/setup/other-tools.md#microsoft-365-copilot) |
 
-Today, you start by opening the Diamonds folder itself in your tool. Installing Diamonds directly into a project you already have open is planned.
-
 ### GitHub Copilot
 
-1. Clone or download this repository.
-2. In VS Code, open the Diamonds folder.
-3. Open Copilot Chat in **Agent** mode and say hello.
+Diamonds installs into the project your team already has. From the root of your project:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/whatcouldbe/diamonds/main/packaging/install.py
+python3 install.py
+rm install.py
+```
+
+Commit what it adds, then open Copilot Chat in **Agent** mode and say "hi Diamonds". The [setup guide](docs/setup/github-copilot.md) covers what Diamonds can do, updating, and options.
 
 ### Claude Code
 
@@ -73,7 +77,12 @@ diamonds/
 ├── README.md                    — You are here
 ├── onboarding.md                — First-run setup in Claude Code
 │
+├── VERSION                      — The Diamonds version that installed skills carry
 ├── docs/setup/                  — Setup for each tool
+├── packaging/                   — Builds the skills a team installs into its own project
+│   ├── build_skills.py              — Generates the skills from methods/, sessions/ and core/
+│   ├── install.py                   — Installs or updates Diamonds in a team's project
+│   └── templates/                   — The short SKILL.md and AGENTS.md wrappers
 │
 ├── core/                        — How the agent behaves, on any platform
 │   ├── agent-core.md                — Purpose, the two systems, mode selection, tone, operating principles
@@ -145,7 +154,7 @@ See [`methods/README.md`](methods/README.md) for the method file format and cont
 | Skill Architecture | Complete |
 | Method Selection | Complete |
 | Claude Code setup (vault, hooks, web bootstrap) | Complete |
-| GitHub Copilot setup | In progress |
+| GitHub Copilot: install into a team's project (skills and `AGENTS.md` section) | Built, untested with a team |
 | Cursor, Codex, other AGENTS.md tools | Untested |
 | Project record in the team's own tool (Notion, Jira, Azure DevOps) | Planned |
 | Claude chat and Cowork, Microsoft 365 Copilot | Planned |
