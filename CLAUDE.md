@@ -181,6 +181,8 @@ Why this lives in the repo (not as a cloud setup script): per [Claude Code on th
 
 `design-principles.md` (repo root) — The north star for anyone building on or contributing to Diamonds. Six principles governing architectural decisions, method file development, and system evolution. Before making a structural decision, check it against these principles.
 
+`wcb-roles.md` (repo root): settings for the shared WCB agent roles (builder, reviewer, scribe, simulated user, defined in `whatcouldbe/wcb-agents`) when they work on this repo: what the reviewer checks, where the scribe records tasks, and the personas the simulated user plays. For developing Diamonds only; not loaded when Diamonds coaches a team.
+
 ## File Manifest
 
 ### Core (`core/`)
