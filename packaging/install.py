@@ -19,8 +19,10 @@ Options:
     --repo OWNER/NAME    the Diamonds repo to download (default: whatcouldbe/diamonds)
     --ref REF            branch, tag or commit to download (default: main)
     --skills-dir DIR     where the skills go, relative to your project (default: .github/skills)
-    --no-agents-md       don't add the Diamonds section to AGENTS.md
+    --no-agents-md       don't add the Diamonds section to AGENTS.md (removes it if there)
+    --agents-md          add the section again after --no-agents-md
     --instructions-file  also write .github/instructions/diamonds.instructions.md
+    --no-instructions-file  remove that file again
     --project DIR        your project's root (default: the current folder)
     --force              replace folders named like Diamonds skills that this
                          installer didn't create
@@ -56,7 +58,8 @@ BLOCK_END = "<!-- diamonds:end -->"
 TRY_SAYING = """\
 What Diamonds can do, and things to try in your AI chat:
 
-  - Say "hi Diamonds". It introduces itself and asks what you're working on.
+  - Say "hi". Diamonds looks at your project, tells you what it sees, and asks
+    what you're trying to accomplish, with a few choices that fit.
   - Ask where your project stands: "Where are we, and what should we validate next?"
   - Plan research: "Help me plan interviews with people who use this feature."
   - Make sense of notes: paste rough interview notes and ask what they mean.
@@ -109,8 +112,7 @@ def normalize_repo(repo):
 # ----- getting the engine ------------------------------------------------
 
 
-def download(repo, ref, into):
-    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+def fetch(repo, ref, token):
     if token:
         url = f"https://api.github.com/repos/{repo}/tarball/{ref}"
         headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
@@ -118,13 +120,23 @@ def download(repo, ref, into):
         url = f"https://codeload.github.com/{repo}/tar.gz/{ref}"
         headers = {}
     headers["User-Agent"] = "diamonds-installer"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:
+        return response.read()
+
+
+def download(repo, ref, into):
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     say(f"Downloading Diamonds from {repo} ({ref})...")
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:
-            data = response.read()
-    except Exception as e:  # noqa: BLE001 - report any network failure plainly
-        hint = " If the repo is private, set GH_TOKEN." if not token else ""
-        raise InstallError(f"Couldn't download {repo} at {ref}: {e}.{hint}")
+        data = fetch(repo, ref, token)
+    except Exception as first:  # noqa: BLE001 - report any network failure plainly
+        if not token:
+            raise InstallError(f"Couldn't download {repo} at {ref}: {first}. If the repo is private, set GH_TOKEN.")
+        try:
+            # The token may be expired or not cover this repo; a public repo needs none.
+            data = fetch(repo, ref, None)
+        except Exception:  # noqa: BLE001
+            raise InstallError(f"Couldn't download {repo} at {ref}: {first}. Check that GH_TOKEN can read it.")
 
     into = Path(into).resolve()
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
@@ -155,28 +167,73 @@ def load_builder(engine):
 # ----- writing into the project ------------------------------------------
 
 
-def update_agents_md(project, snippet):
-    path = project / "AGENTS.md"
-    block = f"{BLOCK_START}\n{snippet}\n{BLOCK_END}\n"
-    if not path.exists():
-        path.write_text(block, encoding="utf-8")
-        return "created AGENTS.md with the Diamonds section"
-    text = path.read_text(encoding="utf-8")
+def read_keep_newlines(path):
+    with open(path, encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def write_keep_newlines(path, text):
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
+def find_block(text):
+    """Return (start, end) of the Diamonds section, None if absent. Raises if broken."""
     start = text.find(BLOCK_START_PREFIX)
     end = text.find(BLOCK_END)
-    if start != -1 and end != -1 and end > start:
-        new = text[:start] + block.rstrip("\n") + text[end + len(BLOCK_END):]
+    if start == -1 and end == -1:
+        return None
+    if start == -1 or end == -1 or end < start:
+        raise InstallError(
+            "AGENTS.md has a broken Diamonds section (only one of its two marker comments, "
+            "or the end before the start). Fix or remove it, then run this again."
+        )
+    return start, end + len(BLOCK_END)
+
+
+def update_agents_md(project, snippet):
+    path = project / "AGENTS.md"
+    if not path.exists():
+        write_keep_newlines(path, f"{BLOCK_START}\n{snippet}\n{BLOCK_END}\n")
+        return "created AGENTS.md with the Diamonds section"
+    text = read_keep_newlines(path)
+    nl = "\r\n" if "\r\n" in text else "\n"
+    block = f"{BLOCK_START}\n{snippet}\n{BLOCK_END}".replace("\n", nl)
+    span = find_block(text)
+    if span:
+        new = text[: span[0]] + block + text[span[1]:]
         if new == text:
             return "AGENTS.md Diamonds section already up to date"
-        path.write_text(new, encoding="utf-8")
+        write_keep_newlines(path, new)
         return "updated the Diamonds section in AGENTS.md"
-    if start != -1 or end != -1:
-        raise InstallError(
-            "AGENTS.md has only one of the Diamonds markers. Fix or remove it, then run this again."
-        )
-    sep = "" if text.endswith("\n\n") else ("\n" if text.endswith("\n") else "\n\n")
-    path.write_text(text + sep + block, encoding="utf-8")
+    if text.endswith(nl + nl) or not text:
+        sep = ""
+    elif text.endswith(nl):
+        sep = nl
+    else:
+        sep = nl + nl
+    write_keep_newlines(path, text + sep + block + nl)
     return "added the Diamonds section to the end of your AGENTS.md"
+
+
+def remove_agents_md_block(project):
+    path = project / "AGENTS.md"
+    if not path.exists():
+        return None
+    text = read_keep_newlines(path)
+    span = find_block(text)
+    if not span:
+        return None
+    before, after = text[: span[0]], text[span[1]:]
+    write_keep_newlines(path, before.rstrip("\r\n") + (after if after.strip() else ("\r\n" if "\r\n" in text else "\n")))
+    return "removed the Diamonds section from AGENTS.md"
+
+
+def remove_if_empty(folder):
+    try:
+        folder.rmdir()
+    except OSError:
+        pass
 
 
 def install(args):
@@ -200,8 +257,14 @@ def install(args):
     repo = normalize_repo(args.repo or old.get("repo") or DEFAULT_REPO)
     ref = args.ref or old.get("ref") or DEFAULT_REF
     skills_dir = (args.skills_dir or old.get("skills_dir") or DEFAULT_SKILLS_DIR).strip("/")
-    agents_md = False if args.no_agents_md else old.get("agents_md", True)
-    instructions = True if args.instructions_file else old.get("instructions_file", False)
+    agents_md = args.agents_md if args.agents_md is not None else old.get("agents_md", True)
+    instructions = (
+        args.instructions_file if args.instructions_file is not None else old.get("instructions_file", False)
+    )
+
+    # Check AGENTS.md before writing anything, so a problem stops the whole install.
+    if (project / "AGENTS.md").exists():
+        find_block(read_keep_newlines(project / "AGENTS.md"))
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -212,12 +275,12 @@ def install(args):
             engine = download(repo, ref, tmp / "download")
             source_label = f"{repo} ({ref})"
 
+        builder = load_builder(engine)
         if engine == project or engine in project.parents:
             raise InstallError(
                 "That folder is the Diamonds engine itself. Run this from your own project's folder."
             )
 
-        builder = load_builder(engine)
         built = tmp / "built"
         names, skipped = builder.build(built)
         problems = builder.check(built, names)
@@ -236,12 +299,17 @@ def install(args):
             )
 
         skills_root.mkdir(parents=True, exist_ok=True)
-        for name in sorted(owned | set(names)):
-            if not name.startswith("diamonds"):
-                continue  # never remove anything that isn't a Diamonds skill
-            target = skills_root / name
-            if target.exists():
-                shutil.rmtree(target)
+        old_skills_dir = old.get("skills_dir")
+        old_root = project / old_skills_dir if old_skills_dir else skills_root
+        for root, to_remove in ((old_root, owned), (skills_root, owned | set(names))):
+            for name in sorted(to_remove):
+                if not name.startswith("diamonds"):
+                    continue  # never remove anything that isn't a Diamonds skill
+                target = root / name
+                if target.exists():
+                    shutil.rmtree(target)
+            if root != skills_root:
+                remove_if_empty(root)
         for name in names:
             shutil.copytree(built / name, skills_root / name)
 
@@ -260,6 +328,10 @@ def install(args):
         notes = []
         if agents_md:
             notes.append(update_agents_md(project, builder.render_snippet(skills_dir)))
+        else:
+            removed = remove_agents_md_block(project)
+            if removed:
+                notes.append(removed)
         instructions_path = project / INSTRUCTIONS_FILE
         if instructions:
             instructions_path.parent.mkdir(parents=True, exist_ok=True)
@@ -267,6 +339,7 @@ def install(args):
             notes.append(f"wrote {INSTRUCTIONS_FILE}")
         elif old.get("instructions_file") and instructions_path.exists():
             instructions_path.unlink()
+            remove_if_empty(instructions_path.parent)
             notes.append(f"removed {INSTRUCTIONS_FILE}")
 
     old_version = old.get("diamonds_version")
@@ -297,17 +370,18 @@ def install(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Install or update Diamonds in your own project.",
-        epilog="See the top of this file for details.",
+        description="Install or update Diamonds in your own project. Run it from your project's root.",
     )
-    parser.add_argument("--source")
-    parser.add_argument("--repo")
-    parser.add_argument("--ref")
-    parser.add_argument("--skills-dir")
-    parser.add_argument("--no-agents-md", action="store_true")
-    parser.add_argument("--instructions-file", action="store_true")
-    parser.add_argument("--project")
-    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--source", metavar="PATH", help="build from a local copy of the Diamonds repo instead of downloading")
+    parser.add_argument("--repo", metavar="OWNER/NAME", help=f"the Diamonds repo to download (default: {DEFAULT_REPO})")
+    parser.add_argument("--ref", help=f"branch, tag or commit to download (default: {DEFAULT_REF})")
+    parser.add_argument("--skills-dir", metavar="DIR", help=f"where the skills go, relative to your project (default: {DEFAULT_SKILLS_DIR})")
+    parser.add_argument("--agents-md", dest="agents_md", action="store_true", default=None, help="add the Diamonds section to AGENTS.md (the default)")
+    parser.add_argument("--no-agents-md", dest="agents_md", action="store_false", help="don't add the Diamonds section to AGENTS.md, and remove it if it's there")
+    parser.add_argument("--instructions-file", dest="instructions_file", action="store_true", default=None, help=f"also write {INSTRUCTIONS_FILE}")
+    parser.add_argument("--no-instructions-file", dest="instructions_file", action="store_false", help=f"remove {INSTRUCTIONS_FILE} if this installer wrote it")
+    parser.add_argument("--project", metavar="DIR", help="your project's root (default: the current folder)")
+    parser.add_argument("--force", action="store_true", help="replace folders named like Diamonds skills that this installer didn't create")
     args = parser.parse_args(argv)
     try:
         return install(args)

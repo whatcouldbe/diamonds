@@ -36,7 +36,7 @@ Then:
 
 1. Commit the changes, so your whole team gets Diamonds.
 2. In VS Code, open Copilot Chat and switch it to **Agent**. A strong model gives the best coaching.
-3. Say "hi Diamonds", or ask about the work in front of you.
+3. Say hi, or ask about the work in front of you. On a first run, Diamonds looks at your project, tells you briefly what it sees, and asks what you're trying to accomplish. It also offers a few choices that fit what it saw, such as planning a quick test of a prototype, so you don't have to know what to ask for. You can always answer in your own words.
 
 ### Options
 
@@ -70,3 +70,4 @@ To look around first, clone this repository, open the Diamonds folder itself in 
 - Check that Copilot Chat is in **Agent** mode.
 - Check that `AGENTS.md` at the root of your project has the Diamonds section, or that `.github/instructions/diamonds.instructions.md` exists.
 - Start a new chat after installing. Copilot reads these files when a chat starts.
+- If you use VS Code's older Local agent, check that the setting `chat.useAgentsMdFile` is on. It is on by default.

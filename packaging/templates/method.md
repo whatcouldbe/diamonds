@@ -22,4 +22,4 @@ ${file_guide}
 
 ## Paths in these files
 
-Paths that start with `resources/` are in this folder. Paths that start with `core/`, `modes/`, `navigation/`, `selection/`, `foundation/` or `architecture/` are under `../diamonds/references/`. Other methods are their own `diamonds-` skill folders next to this one.
+Paths that start with `resources/` are in this folder. Paths that start with `core/`, `modes/`, `navigation/`, `selection/`, `foundation/` or `architecture/` are under `../diamonds/references/`. Other methods are their own `diamonds-` skill folders next to this one, so a link such as `../contextual-inquiry/method.md` means `../diamonds-contextual-inquiry/method.md`.

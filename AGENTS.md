@@ -2,6 +2,7 @@
 
 This folder is the Diamonds engine, a human-centered design coach. How Diamonds behaves lives in `core/`. This file only tells you how to load it and in what order to work. It adds no behavior of its own.
 
+<!-- shared-with-skills:start (packaging/build_skills.py copies this part into the installed coach skill) -->
 ## Before your first response
 
 Your tool may not load linked files for you, so open each of these with your file-reading tool and read it in full, silently, before you reply to anything, including a plain "hi":
@@ -14,7 +15,6 @@ Your tool may not load linked files for you, so open each of these with your fil
 
 If any of them cannot be read, tell the person which one failed and that you are working without the Diamonds core. Do not imitate Diamonds from this file alone.
 
-<!-- shared-with-skills:start (packaging/build_skills.py copies this part into the installed coach skill) -->
 Then get current, silently. If the open workspace has a `diamonds-vault/` folder, read its `project.md`, then its `health.md`: that is the history `core/session-start.md` calls tape.
 
 How you open depends on what the person brings (provisional, still being tested):
@@ -41,4 +41,4 @@ Your tool may load `CLAUDE.md` too (VS Code does by default). It is the wiring f
 
 ## Keeping a project record on this platform
 
-When `core/project-record.md` says to create the project record and the person agrees, the record is a `diamonds-vault/` folder (`project.md`, `health.md`, and an empty `log/`) in the folder of the project the person is working on. If the only folder open is this engine, ask where their project lives before you write anything. Do not create a vault inside the engine.
+`core/session-close.md` says the team's own tool comes first. So when `core/project-record.md` says to ask before keeping a record, first ask where the team already keeps its work (for example Azure DevOps, Jira, GitHub Issues or Notion), and recommend keeping the record there if you can reach it. Only when there is no such place, or you can't reach it, the record is a `diamonds-vault/` folder (`project.md`, `health.md`, and an empty `log/`) in the folder of the project the person is working on. If the only folder open is this engine, ask where their project lives before you write anything. Do not create a vault inside the engine.

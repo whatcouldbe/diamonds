@@ -11,15 +11,22 @@ on:
 
 jobs:
   check-skills:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - python-version: "3.8"   # the oldest version the installer supports
+            os: ubuntu-22.04
+          - python-version: "3.13"
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: ${{ matrix.python-version }}
       - name: Build and check the skills
         run: python packaging/build_skills.py --check
-      - name: Install into an empty project, then update it
+      - name: Install into a project with its own AGENTS.md, then update it
         run: |
           mkdir -p "$RUNNER_TEMP/project"
           cd "$RUNNER_TEMP/project"
@@ -30,3 +37,7 @@ jobs:
           test "$(grep -c 'diamonds:start' AGENTS.md)" = 1
           test -f .github/skills/diamonds/SKILL.md
           test -f .github/instructions/diamonds.instructions.md
+          python .github/skills/diamonds/scripts/update.py --source "$GITHUB_WORKSPACE" --no-instructions-file --no-agents-md
+          test ! -f .github/instructions/diamonds.instructions.md
+          test "$(grep -c 'diamonds:start' AGENTS.md)" = 0
+          grep -q "Keep this line." AGENTS.md

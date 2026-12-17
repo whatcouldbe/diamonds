@@ -35,6 +35,7 @@ Diamonds installs into the project your team already has. From the root of your 
 ```sh
 curl -fsSLO https://raw.githubusercontent.com/whatcouldbe/diamonds/main/packaging/install.py
 python3 install.py
+rm install.py
 ```
 
 Commit what it adds, then open Copilot Chat in **Agent** mode and say "hi Diamonds". The [setup guide](docs/setup/github-copilot.md) covers what Diamonds can do, updating, and options.
