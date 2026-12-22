@@ -240,6 +240,12 @@ Sessions are named, outcome-driven combinations of methods — the sentence to a
 - `VERSION` (repo root) — The version stamped into installed skills.
 - `AGENTS.md` marks the part the coach skill shares with it (`shared-with-skills` comments). Edit that part in `AGENTS.md`; the build copies it.
 
+### Conformance (`conformance/`)
+- `README.md` — What the conformance test is, what counts as a pass, and how to run it (command line, or by hand in VS Code with Copilot).
+- `scenarios.json` — Eleven scripted situations with pass criteria, each naming the core file its expected behavior comes from. When a core file changes what Diamonds should do, change the matching criterion in the same pull request.
+- `run.py` — Runs the scenarios through Claude Code or the Copilot command line and writes transcripts. `projects/` holds the fictional test projects.
+- `results/` — Dated results, with transcripts.
+
 ### Selection (`selection/`)
 - `hcd-method-selection.md` — Six principles for selecting, sequencing, and combining methods. Primary reasoning engine for the agent when no session exists for the situation; also surfaceable as a teachable framework in Teaching mode.
 
