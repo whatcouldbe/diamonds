@@ -29,7 +29,7 @@ Sessions in Claude Code on the web get Diamonds too, because the files are part 
 
 ### If your team also uses GitHub Copilot
 
-Use `--tool both`. The skills go in `.claude/skills/`, which Copilot also reads, and Copilot's always-on section goes in `AGENTS.md`. If you already installed Diamonds for one tool, running the update script with `--tool claude` or `--tool copilot` adds the other and keeps the first.
+Use `--tool both`. The skills go in `.claude/skills/`, which Copilot also reads, and Copilot's always-on section goes in `AGENTS.md`. If you already installed Diamonds for one tool, run the install steps again with the other tool. It's added, and the first one keeps working.
 
 ### Options
 
