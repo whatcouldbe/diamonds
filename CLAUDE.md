@@ -234,7 +234,7 @@ Sessions are named, outcome-driven combinations of methods — the sentence to a
 
 ### Packaging (`packaging/`)
 - `build_skills.py` — Builds the skills a team installs into its own project (one coach skill, one per built method and session, and session close), straight from the engine files each time, so there is no second copy to drift. `--check` builds into a temporary folder and validates the result; CI runs it on every PR (`.github/workflows/packaging.yml`).
-- `install.py` — Installs or updates Diamonds in a team's project: skills in `.github/skills/` and a marked Diamonds section in the project's `AGENTS.md` (created if missing), or optionally `.github/instructions/diamonds.instructions.md`. Copied into installs as `diamonds/scripts/update.py`.
+- `install.py` — Installs or updates Diamonds in a team's project: skills in `.github/skills/` and a marked Diamonds section in the project's `AGENTS.md` (created if missing), or optionally `.github/instructions/diamonds.instructions.md`. With `--tool claude`: skills in `.claude/skills/` and an always-on `.claude/rules/diamonds.md`. Copied into installs as `diamonds/scripts/update.py`.
 - `templates/` — The SKILL.md wrappers and the `AGENTS.md` section. Pointers only; behavior stays in `core/` and the method files.
 - `README.md` — How the packaging works, for maintainers.
 - `VERSION` (repo root) — The version stamped into installed skills.

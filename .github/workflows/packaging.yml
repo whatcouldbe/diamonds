@@ -41,3 +41,27 @@ jobs:
           test ! -f .github/instructions/diamonds.instructions.md
           test "$(grep -c 'diamonds:start' AGENTS.md)" = 0
           grep -q "Keep this line." AGENTS.md
+      - name: Install for Claude Code, then update it
+        run: |
+          mkdir -p "$RUNNER_TEMP/claude-project"
+          cd "$RUNNER_TEMP/claude-project"
+          printf '# Existing rules\n' > CLAUDE.md
+          python "$GITHUB_WORKSPACE/packaging/install.py" --source "$GITHUB_WORKSPACE" --tool claude
+          python .claude/skills/diamonds/scripts/update.py --source "$GITHUB_WORKSPACE"
+          test -f .claude/skills/diamonds/SKILL.md
+          grep -q ".claude/skills/diamonds/SKILL.md" .claude/rules/diamonds.md
+          test ! -e AGENTS.md
+          test ! -e .github
+          test "$(cat CLAUDE.md)" = "# Existing rules"
+      - name: Add Claude Code to a Copilot install without dropping Copilot
+        run: |
+          mkdir -p "$RUNNER_TEMP/both-project"
+          cd "$RUNNER_TEMP/both-project"
+          python "$GITHUB_WORKSPACE/packaging/install.py" --source "$GITHUB_WORKSPACE"
+          python .github/skills/diamonds/scripts/update.py --source "$GITHUB_WORKSPACE" --tool claude
+          test ! -e .github/skills
+          test -f .claude/rules/diamonds.md
+          grep -q ".claude/skills/diamonds/SKILL.md" AGENTS.md
+          python .claude/skills/diamonds/scripts/update.py --source "$GITHUB_WORKSPACE" --no-claude-rule
+          test ! -e .claude/rules
+          grep -q "diamonds:start" AGENTS.md

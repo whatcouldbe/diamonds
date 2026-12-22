@@ -40,6 +40,7 @@ Then:
 
 ### Options
 
+- **Your team also uses Claude Code:** add `--tool both`. See [Claude Code setup](claude-code.md#if-your-team-also-uses-github-copilot).
 - **Keep your `AGENTS.md` as it is:** run `python3 install.py --no-agents-md --instructions-file`. Diamonds then goes in `.github/instructions/diamonds.instructions.md` instead. VS Code reads that file, but some other Copilot surfaces don't, so the `AGENTS.md` section is the safer default.
 - **Use a different skills folder:** `--skills-dir .agents/skills`, for example.
 - **Install from a copy of the Diamonds repo you already have:** `--source path/to/diamonds`.

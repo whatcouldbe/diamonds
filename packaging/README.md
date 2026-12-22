@@ -18,7 +18,11 @@ their-project/
     └── diamonds-<session>-session/   one per session: SKILL.md plus the session's own files
 ```
 
-The `AGENTS.md` section is what makes Diamonds always on. Skills load only when a request happens to match their description, and a team about to skip validation won't phrase it as a request for help. The section tells the agent when to load the coach.
+That is the GitHub Copilot install. With `--tool claude` the same skills go in `.claude/skills/`, and the always-on text goes in `.claude/rules/diamonds.md` instead of `AGENTS.md`. With `--tool both`, the skills go in `.claude/skills/`, which Copilot also reads, and both always-on files are written.
+
+Claude Code gets a rules file, not a section in `CLAUDE.md`, for two reasons. It loads whether the project has a `CLAUDE.md`, an `AGENTS.md` or neither, and creating a `CLAUDE.md` would stop Claude Code reading a team's `AGENTS.md`. It's also a file of its own, so an update never edits the team's instructions.
+
+The `AGENTS.md` section, or the rule, is what makes Diamonds always on. Skills load only when a request happens to match their description, and a team about to skip validation won't phrase it as a request for help. The section tells the agent when to load the coach.
 
 ## How the build works
 
@@ -32,7 +36,7 @@ So when a method changes, the next install or update picks it up. There is nothi
 
 ## The check
 
-`python3 packaging/build_skills.py --check` builds into a temporary folder and checks that every skill has a valid name and description, that every file the coach points to is installed, and that every built method a core file names has a skill. CI runs it, plus an install and an update into an empty project, on every pull request.
+`python3 packaging/build_skills.py --check` builds into a temporary folder and checks that every skill has a valid name and description, that every file the coach points to is installed, and that every built method a core file names has a skill. CI runs it, plus an install and an update for each tool into a small test project, on every pull request.
 
 ## Versions
 
@@ -46,4 +50,3 @@ The templates are wiring, not behavior. They say where things are and when to lo
 
 - A plugin (Claude plugin and Agent Plugins 1.0 manifests) for teams that want updates without running a script.
 - Microsoft 365 Copilot, which needs its own regrouped package.
-- Claude Code installs. `--skills-dir .claude/skills` puts the skills where Claude Code finds them, but nothing yet makes the coach always on there.
