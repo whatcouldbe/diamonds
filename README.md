@@ -84,6 +84,8 @@ diamonds/
 │   ├── install.py                   — Installs or updates Diamonds in a team's project
 │   └── templates/                   — The short SKILL.md and AGENTS.md wrappers
 │
+├── conformance/                 — Scripted situations that check Diamonds behaves the same across tools and models
+│
 ├── core/                        — How the agent behaves, on any platform
 │   ├── agent-core.md                — Purpose, the two systems, mode selection, tone, operating principles
 │   ├── session-start.md             — How every session opens; the definition of success
