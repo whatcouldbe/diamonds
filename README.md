@@ -42,9 +42,15 @@ Commit what it adds, then open Copilot Chat in **Agent** mode and say "hi Diamon
 
 ### Claude Code
 
-1. Clone this repository.
-2. Open any project in Claude Code and say hello.
-3. On first run, Diamonds asks where you cloned it. You won't be asked again.
+The same installer, with one option. From the root of your project:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/whatcouldbe/diamonds/main/packaging/install.py
+python3 install.py --tool claude
+rm install.py
+```
+
+Commit what it adds, then start a new Claude Code session and say hi. Use `--tool both` if your team also uses Copilot. The [setup guide](docs/setup/claude-code.md) covers updating, options, and the earlier setup from a clone of this repository.
 
 ## How It's Built
 
@@ -155,6 +161,7 @@ See [`methods/README.md`](methods/README.md) for the method file format and cont
 | Method Selection | Complete |
 | Claude Code setup (vault, hooks, web bootstrap) | Complete |
 | GitHub Copilot: install into a team's project (skills and `AGENTS.md` section) | Built, untested with a team |
+| Claude Code: install into a team's project (skills and an always-on rule) | Built, untested with a team |
 | Cursor, Codex, other AGENTS.md tools | Untested |
 | Project record in the team's own tool (Notion, Jira, Azure DevOps) | Planned |
 | Claude chat and Cowork, Microsoft 365 Copilot | Planned |

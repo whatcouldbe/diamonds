@@ -300,6 +300,12 @@ def render_instructions(skills_dir):
     )
 
 
+def render_claude_rule(skills_dir):
+    return Template((TEMPLATES / "claude-rule.md").read_text(encoding="utf-8")).substitute(
+        snippet=render_snippet(skills_dir)
+    )
+
+
 def check(out, names):
     """Check the built skills. Returns a list of problems."""
     problems = []
@@ -370,6 +376,7 @@ def main(argv=None):
                 problems = check(tmp, names)
                 render_snippet(".github/skills")
                 render_instructions(".github/skills")
+                render_claude_rule(".claude/skills")
         else:
             names, skipped = build(args.out)
             problems = check(args.out, names)
